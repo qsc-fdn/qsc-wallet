@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qsc-wallet"
+version = "0.1.0"
+description = "QSC wallet: browser-side keys, server-side transaction relay"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "flask>=2.3",
+  "waitress>=2.1",
+  "grpcio>=1.60",
+]
+# Wallet files are generated with the node package's Wallet class and transfers
+# are built with its transaction classes, so `qsc` has to be importable. It is
+# not on a package index: install it from a checkout with
+#   pip install -e ../QSC_node
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+qsc-wallet = "qsc_wallet.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qsc_wallet = ["assets/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
